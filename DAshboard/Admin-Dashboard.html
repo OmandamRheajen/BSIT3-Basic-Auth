@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <script src="../JS/Auth.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #80b3e6;
+        }
+
+        header {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body data-role="admin">
+
+<header>
+    <h2>Admin Dashboard</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Welcome, Administrator!</h1>
+        <p>You have full access to the RBAC system.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>Total Users</h3>
+            <h2 id="totalUsers">0</h2>
+        </div>
+
+        <div class="stat">
+            <h3>Administrators</h3>
+            <h2 id="totalAdmins">0</h2>
+        </div>
+
+        <div class="stat">
+            <h3>Staff</h3>
+            <h2 id="totalStaff">0</h2>
+        </div>
+
+        <div class="stat">
+            <h3>Regular Users</h3>
+            <h2 id="totalRegular">0</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>User Management</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+
+            <tbody id="userTable"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Create New Account</h2>
+
+        <form id="addUserForm">
+
+            <input
+                type="text"
+                id="newUsername"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="Password"
+                required
+            >
+
+            <select id="newRole">
+                <option value="admin">Admin</option>
+                <option value="staff">Staff</option>
+                <option value="user" selected>User</option>
+            </select>
+
+            <button type="submit">Add User</button>
+
+        </form>
+
+        <p id="adminMessage"></p>
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (!checkAccess("admin")) return;
+
+    renderUsers();
+
+    document.getElementById("addUserForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("newUsername").value.trim();
+
+            const password =
+                document.getElementById("newPassword").value;
+
+            const role =
+                document.getElementById("newRole").value;
+
+            const success = addUser(username, password, role);
+
+            const message =
+                document.getElementById("adminMessage");
+
+            if (success) {
+
+                message.textContent =
+                    "Account successfully created!";
+
+                message.style.color = "green";
+
+                document.getElementById("addUserForm").reset();
+
+                renderUsers();
+
+            } else {
+
+                message.textContent =
+                    "Unable to create account. Check the information.";
+
+                message.style.color = "red";
+            }
+        });
+
+});
+
+function renderUsers() {
+
+    const users = getUsers();
+
+    const table = document.getElementById("userTable");
+
+    table.innerHTML = "";
+
+    users.forEach(user => {
+
+        const row = document.createElement("tr");
+
+        const usernameCell = document.createElement("td");
+        usernameCell.textContent = user.username;
+
+        const roleCell = document.createElement("td");
+        roleCell.textContent = user.role.toUpperCase();
+
+        row.appendChild(usernameCell);
+        row.appendChild(roleCell);
+
+        table.appendChild(row);
+    });
+
+    document.getElementById("totalUsers").textContent =
+        users.length;
+
+    document.getElementById("totalAdmins").textContent =
+        users.filter(u => u.role === "admin").length;
+
+    document.getElementById("totalStaff").textContent =
+        users.filter(u => u.role === "staff").length;
+
+    document.getElementById("totalRegular").textContent =
+        users.filter(u => u.role === "user").length;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+
+    <script src="../JS/Auth.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #047857;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .stat {
+            background: #d1fae5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body data-role="staff">
+
+<header>
+    <h2>Staff Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Welcome, Staff Member!</h1>
+        <p>You can monitor regular user accounts.</p>
+    </div>
+
+    <div class="card stat">
+        <h3>Total Regular Users</h3>
+        <h1 id="staffTotal">0</h1>
+    </div>
+
+    <div class="card">
+        <h2>Registered Team Members</h2>
+        <ul id="staffList"></ul>
+    </div>
+
+    <div class="card">
+        <h2>Your Permissions</h2>
+        <ul>
+            <li>View regular user accounts</li>
+            <li>Monitor team members</li>
+            <li>View staff dashboard</li>
+            <li>Cannot access admin management</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (!checkAccess("staff")) return;
+
+    renderStaff();
+
+});
+
+function renderStaff() {
+
+    const users = getUsers();
+
+    const regularUsers = users.filter(
+        user => user.role === "user"
+    );
+
+    const list = document.getElementById("staffList");
+
+    list.innerHTML = "";
+
+    regularUsers.forEach(user => {
+
+        const item = document.createElement("li");
+
+        item.textContent = user.username;
+
+        list.appendChild(item);
+
+    });
+
+    document.getElementById("staffTotal").textContent =
+        regularUsers.length;
+
+}
+
+</script>
+
+</body>
+</html>

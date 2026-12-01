@@ -1,0 +1,23 @@
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & IDE settings / temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local environment / config / secrets (good habit to keep even in frontend projects)
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

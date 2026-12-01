@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <script src="../JS/Auth.js" defer></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .stat {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body data-role="user">
+
+<header>
+    <h2>User Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Welcome, User!</h1>
+        <p>You have successfully logged into your account.</p>
+    </div>
+
+    <div class="card stat">
+        <h3>Account Status</h3>
+        <h2>Active</h2>
+    </div>
+
+    <div class="card">
+        <h2>My Profile</h2>
+
+        <p>Username:
+            <strong id="profileUsername"></strong>
+        </p>
+
+        <p>Assigned Role:
+            <strong id="profileRole">User</strong>
+        </p>
+
+        <p>Access Level:
+            <strong>Standard</strong>
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Available Permissions</h2>
+
+        <ul>
+            <li>View personal dashboard</li>
+            <li>View personal account information</li>
+            <li>Access standard features</li>
+            <li>Cannot access Staff dashboard</li>
+            <li>Cannot access Admin dashboard</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    if (!checkAccess("user")) return;
+
+    const currentUser = getCurrentUser();
+
+    document.getElementById("profileUsername").textContent =
+        currentUser.username;
+
+    document.getElementById("profileRole").textContent =
+        currentUser.role.toUpperCase();
+
+});
+
+</script>
+
+</body>
+</html>
